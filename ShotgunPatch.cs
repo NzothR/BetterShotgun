@@ -95,7 +95,7 @@ namespace BetterShotgun {
 
             // fire and reduce shell count - copied from vanilla
 
-            RoundManager.PlayRandomClip(gun.gunShootAudio, gun.gunShootSFX, randomize: true, 1f, 1840);
+            RoundManager.PlayRandomClip(gun.gunShootAudio, gun.gunShootSFX, randomize: true, 1f, 1840, maxIndex: 1000);
             WalkieTalkie.TransmitOneShotAudio(gun.gunShootAudio, gun.gunShootSFX[0]);
             gun.gunShootParticle.Play(withChildren: true);
 
@@ -196,12 +196,12 @@ namespace BetterShotgun {
                 // doing 1:1 damage is too strong, but one pellet should always do damage
                 int damage = e.count / 2 + 1; // half rounded down plus one (1,2,2,3,3,4,4,5,5,6)
                 Debug.Log("SHOTGUN: Hit " + e.item + " with " + e.count + " pellets for " + damage + " damage");
-                e.item.HitEnemy(damage, gun.playerHeldBy, true);
+                e.item.HitEnemy(damage, gun.playerHeldBy, true, hitID: -1);
             });
             counts.other.ForEach(o => {
                 int damage = o.count / 2 + 1;
                 Debug.Log("SHOTGUN: Hit " + o.item + " with " + o.count + " pellets for " + damage + " damage");
-                o.item.Hit(damage, shotgunForward, gun.playerHeldBy, true);
+                o.item.Hit(damage, shotgunForward, gun.playerHeldBy, true, hitID: -1);
             });
 
             ray = new Ray(shotgunPosition, shotgunForward);

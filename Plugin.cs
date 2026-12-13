@@ -3,7 +3,7 @@ using HarmonyLib;
 
 namespace BetterShotgun
 {
-    [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
+    [BepInPlugin("HexiBetterShotgun", "HexiBetterShotgun", "0.3.4")]
     [BepInProcess("Lethal Company.exe")]
     public class Plugin : BaseUnityPlugin
     {
@@ -11,7 +11,7 @@ namespace BetterShotgun
         private void Awake()
         {
             // Plugin startup logic
-            Logger.LogInfo($"Plugin {PluginInfo.PLUGIN_GUID} is loaded!");
+            Logger.LogInfo($"Plugin {Info.Metadata.GUID} is loaded!");
             ShotgunConfig.LoadConfig(Config);
             Logger.LogInfo("Config loaded");
 
@@ -21,7 +21,7 @@ namespace BetterShotgun
 
         private void OnDestroy()
         {
-            h.UnpatchSelf();
+            h?.UnpatchSelf();
         }
     }
 }
