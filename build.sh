@@ -16,3 +16,4 @@ compile() {
         -r:"$b"/{BepInEx,0Harmony}.dll "$@"
 }
 compile -out:bin/HexiBetterShotgun.dll Plugin.cs Config.cs ShotgunPatch.cs
+compile -out:bin/SellBodiesDropFix.dll HostFix/DropFix.cs
